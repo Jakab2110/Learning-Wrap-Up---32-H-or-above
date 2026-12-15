@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Your 2026 Learning Wrapped | Valeo</title>
+
+<!-- Montserrat = Valeo brand font. Gmail and Outlook fall back to Arial. -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<!--[if mso]>
+<noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+<style>td,th,div,p,a,h1,h2,h3,span{font-family:Arial,sans-serif !important;}</style>
+<![endif]-->
+
+<!-- =====================================================================
+     VERTICAL SCROLL VERSION — UI UPGRADE (FINAL)
+     - Story progress segments + "0X / 05" pill counter on every card
+     - Scroll-down cue (circle + arrow) pinned to the bottom of cards 1–4.
+       Each card body is a fixed-height inner table (class "cardin"):
+       row 1 = content (top), row 2 = scroll cue (bottom).
+       The arrow gently bounces where CSS animation is supported
+       (Apple Mail / iOS); elsewhere it is a static icon.
+     - Card 5 is the last story, so it carries no scroll cue.
+     - GMAIL ANTI-TRIM: two hidden blocks with a per-send unique value
+       (Michael Brown 2027-01-15T09:00:00+05:30) after the scroll window and
+       before </body>. They stop Gmail from folding the email behind "•••".
+       Map 2027-01-15T09:00:00+05:30 to any field your sending tool fills
+       differently for every email (send date-time, message ID, random ID).
+     Colors use "solid first, rgba second" so clients without rgba
+     support (Outlook desktop) keep the solid value.
+     ===================================================================== -->
+
+<!-- BLOCK 1: CORE + WRAP + MOBILE (Gmail-safe) -->
+<style>
+  body{margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}
+  table{border-collapse:collapse;mso-table-lspace:0;mso-table-rspace:0;}
+  img{border:0;line-height:100%;outline:none;text-decoration:none;max-width:100%;}
+  a{text-decoration:none;}
+
+  /* Keep all text inside the card edges */
+  .card td,.card p,.card h1,.card h2,.card span,.card a{
+    word-wrap:break-word;overflow-wrap:break-word;word-break:break-word;
+    -webkit-hyphens:auto;-ms-hyphens:auto;hyphens:auto;max-width:100%;
+  }
+  .card .mega{overflow-wrap:anywhere;}
+  .card .chip,.card .yr{word-break:normal !important;-webkit-hyphens:none !important;hyphens:none !important;}
+
+  @media only screen and (max-width:620px){
+    .wrap{width:100% !important;}
+    .gap{padding-left:12px !important;padding-right:12px !important;}
+    .mega{font-size:96px !important;line-height:92px !important;}
+    .hero-title{font-size:56px !important;line-height:54px !important;}
+    .h2{font-size:28px !important;line-height:34px !important;}
+    .persona{font-size:30px !important;line-height:36px !important;}
+  }
+
+  /* Phones: card height 540px, scroll window = card + gap + ~30px peek */
+  @media only screen and (max-width:504px){
+    .scroller{height:582px !important;}
+    .card,.cardin{height:540px !important;}
+    .card .px{padding-left:20px !important;padding-right:20px !important;padding-top:12px !important;padding-bottom:0 !important;}
+    .card p{font-size:13px !important;line-height:18px !important;}
+    .card .unit{font-size:20px !important;line-height:26px !important;}
+    .card .hero-title{font-size:46px !important;line-height:46px !important;}
+    .card .yr{font-size:76px !important;line-height:72px !important;}
+    .card .mega{font-size:84px !important;line-height:82px !important;letter-spacing:-3px !important;}
+    .card .h2{font-size:26px !important;line-height:30px !important;}
+    .card .persona{font-size:26px !important;line-height:30px !important;}
+    .card .badge{width:60px !important;height:60px !important;}
+    .card .emoji{font-size:32px !important;line-height:60px !important;}
+    .card .num{width:32px !important;height:32px !important;font-size:13px !important;}
+    .card .numbox{width:32px !important;}
+    .card .numcol{width:42px !important;padding-bottom:0 !important;padding-left:10px !important;}
+    .card .txtcol{padding-bottom:8px !important;}
+    .card .tname{font-size:14px !important;line-height:18px !important;}
+    .card .tdesc{font-size:12px !important;line-height:16px !important;}
+    .card .panel{padding:14px !important;}
+    .card .hint{height:42px !important;padding-bottom:10px !important;}
+    .card .btn{padding:15px 22px !important;font-size:13px !important;}
+  }
+</style>
+
+<!-- BLOCK 2: DARK MODE (Outlook.com / Outlook app). Ignored by Gmail. -->
+<style>
+  :root{color-scheme:light dark;supported-color-schemes:light dark;}
+  [data-ogsb] .dm-green{background-color:#82E600 !important;}
+  [data-ogsb] .dm-white{background-color:#FFFFFF !important;}
+  [data-ogsb] .dm-tile{background-color:#F3F7F9 !important;}
+  [data-ogsc] .dm-ink{color:#253442 !important;}
+  [data-ogsc] .dm-muted{color:#4E6B7C !important;}
+  [data-ogsc] .dm-blue{color:#1E5A7C !important;}
+  [data-ogsc] .dm-lime{color:#82E600 !important;}
+</style>
+
+<!-- BLOCK 3: BUTTON HOVER + THIN SCROLLBAR (where supported) -->
+<style>
+  .btn:hover{opacity:.92;}
+  .scroller{scrollbar-width:thin;scrollbar-color:#82E600 transparent;}
+  .scroller::-webkit-scrollbar{width:5px;}
+  .scroller::-webkit-scrollbar-track{background:transparent;}
+  .scroller::-webkit-scrollbar-thumb{background:#82E600;border-radius:3px;}
+</style>
+
+<!-- BLOCK 4: SCROLL CUE ANIMATION (kept separate so a client that rejects it cannot drop the other blocks) -->
+<style>
+  @keyframes bob{0%,100%{transform:translateY(-2px);}50%{transform:translateY(3px);}}
+  .bob{display:inline-block;animation:bob 1.6s ease-in-out infinite;}
+  @media (prefers-reduced-motion:reduce){.bob{animation:none;}}
+</style>
+</head>
+
+<body style="margin:0;padding:0;background-color:#1C2935;">
+
+<!-- PREHEADER -->
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#253442;">
+  Michael Brown, your 2026 Learning Wrapped is here: 32 hours, one learning personality and your game plan for 2027.
+  &#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1C2935" style="background-color:#1C2935;background-image:radial-gradient(ellipse at 50% 0%,#2A4A60 0%,#1C2935 55%,#16212B 100%);table-layout:fixed;">
+<tr>
+<td align="center" class="gap" style="padding:32px 16px 40px;">
+
+<table role="presentation" class="wrap" width="480" cellpadding="0" cellspacing="0" border="0" style="width:480px;max-width:480px;table-layout:fixed;">
+
+  <!-- ================= TOP BAR: LOGO + LABEL ================= -->
+  <tr>
+    <td style="padding:0 4px 20px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+        <tr>
+          <td valign="middle" width="110">
+            <img src="https://placehold.co/192x60/1C2935/FFFFFF?text=VALEO" width="96" alt="VALEO" style="display:block;width:96px;height:auto;font-family:Montserrat,Arial,sans-serif;font-size:20px;font-weight:800;color:#FFFFFF;letter-spacing:2px;">
+          </td>
+          <td align="right" valign="middle" style="font-family:Montserrat,Arial,sans-serif;">
+            <span style="display:inline-block;padding:6px 12px;border:1px solid #3A5568;border-color:rgba(147,173,188,0.35);border-radius:20px;font-size:10px;line-height:14px;font-weight:700;letter-spacing:2px;color:#93ADBC;text-transform:uppercase;">Learning &amp; Development</span>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!-- ================= SCROLL HINT (hidden in Outlook, where cards just stack) ================= -->
+  <!--[if !mso]><!-->
+  <tr>
+    <td style="padding:0 4px 12px;font-family:Montserrat,Arial,sans-serif;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+        <tr>
+          <td valign="middle" style="font-size:11px;line-height:16px;font-weight:700;letter-spacing:3px;color:#93ADBC;text-transform:uppercase;">5 stories</td>
+          <td align="right" valign="middle">
+            <span style="display:inline-block;padding:5px 12px;background-color:#2C4A1A;background-color:rgba(130,230,0,0.14);border-radius:20px;font-size:11px;line-height:14px;font-weight:800;letter-spacing:1px;color:#82E600;text-transform:uppercase;">Scroll &darr;</span>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <!--<![endif]-->
+
+  <!-- ================= VERTICAL SCROLL WINDOW ================= -->
+  <tr>
+    <td>
+<div class="scroller" style="width:100%;max-width:480px;height:575px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:y mandatory;overscroll-behavior:contain;border-radius:20px;">
+
+<!-- ======================================================= STORY 01 — HERO -->
+<!--[if mso]><table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:0 0 16px;"><![endif]-->
+<div class="sc-card" style="display:block;width:100%;margin:0 0 12px 0;scroll-snap-align:start;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+  <tr>
+    <td class="card" height="533" valign="top" bgcolor="#1E5A7C" style="height:533px;background-color:#1E5A7C;background-image:radial-gradient(circle at 92% 8%,rgba(130,230,0,0.28) 0%,rgba(130,230,0,0) 38%),radial-gradient(circle at 0% 100%,rgba(45,133,185,0.55) 0%,rgba(45,133,185,0) 45%),linear-gradient(150deg,#2D85B9 0%,#1E5A7C 42%,#1B3346 100%);border-radius:20px;">
+     <table role="presentation" class="cardin" width="100%" height="533" cellpadding="0" cellspacing="0" border="0" style="height:533px;table-layout:fixed;">
+      <tr>
+       <td valign="top">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+        <!-- story segments + counter -->
+        <tr>
+          <td class="px" style="padding:22px 28px 0;font-family:Montserrat,Arial,sans-serif;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+              <tr>
+                <td colspan="2" style="padding:0 0 20px;font-size:0;line-height:0;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+                    <tr>
+                      <td height="4" bgcolor="#82E600" style="height:4px;background-color:#82E600;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#3E6A85" style="height:4px;background-color:#3E6A85;background-color:rgba(255,255,255,0.22);border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#3E6A85" style="height:4px;background-color:#3E6A85;background-color:rgba(255,255,255,0.22);border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#3E6A85" style="height:4px;background-color:#3E6A85;background-color:rgba(255,255,255,0.22);border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#3E6A85" style="height:4px;background-color:#3E6A85;background-color:rgba(255,255,255,0.22);border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td valign="middle" style="font-size:12px;line-height:16px;font-weight:700;letter-spacing:3px;color:#82E600;text-transform:uppercase;word-wrap:break-word;overflow-wrap:break-word;padding-right:8px;">Your 2026 in learning</td>
+                <td width="78" align="right" valign="middle" style="width:78px;white-space:nowrap;">
+                  <span class="chip" style="display:inline-block;padding:4px 10px;border:1px solid #82E600;border-radius:20px;white-space:nowrap;font-size:11px;line-height:14px;font-weight:800;letter-spacing:1px;color:#82E600;">01 / 05</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" style="padding:20px 28px 0;font-family:Montserrat,Arial,sans-serif;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word;">
+            <h1 class="hero-title" style="margin:0;font-size:60px;line-height:58px;font-weight:900;letter-spacing:-2px;color:#FFFFFF;word-wrap:break-word;overflow-wrap:break-word;text-shadow:0 4px 24px rgba(0,0,0,0.25);">
+              Learning<br><span style="color:#82E600;text-shadow:0 0 28px rgba(130,230,0,0.45);">Wrapped.</span>
+            </h1>
+          </td>
+        </tr>
+        <!-- accent bar -->
+        <tr>
+          <td class="px" style="padding:18px 28px 0;font-size:0;line-height:0;">
+            <table role="presentation" width="48" cellpadding="0" cellspacing="0" border="0">
+              <tr><td width="48" height="4" bgcolor="#82E600" style="width:48px;height:4px;background-color:#82E600;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" style="padding:18px 28px 0;font-family:Montserrat,Arial,sans-serif;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word;">
+            <p style="margin:0;font-size:16px;line-height:25px;color:#FFFFFF;">
+              Hey <strong>Michael Brown</strong> 👋<br>
+              <span style="color:#E4EAEE;">2026 was full of chances to learn, explore and grow. Your year is wrapped. Ready to see it?</span>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" align="right" style="padding:8px 22px 0;font-family:Montserrat,Arial,sans-serif;">
+            <span class="yr" style="font-size:100px;line-height:92px;font-weight:900;letter-spacing:-4px;color:#3B7194;color:rgba(255,255,255,0.10);-webkit-text-stroke:1px rgba(255,255,255,0.28);white-space:nowrap;">2026</span>
+          </td>
+        </tr>
+      </table>
+       </td>
+      </tr>
+      <!-- scroll cue -->
+      <tr>
+        <td class="hint" height="46" align="center" valign="bottom" style="height:46px;padding:0 0 12px;">
+          <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0">
+            <tr><td width="30" height="30" align="center" valign="middle" style="width:30px;height:30px;border:2px solid #82E600;border-radius:17px;font-family:Montserrat,Arial,sans-serif;font-size:15px;line-height:15px;font-weight:900;color:#82E600;"><span class="bob">&darr;</span></td></tr>
+          </table>
+        </td>
+      </tr>
+     </table>
+    </td>
+  </tr>
+</table>
+</div>
+<!--[if mso]></td></tr></table><![endif]-->
+
+<!-- ======================================================= STORY 02 — THE BIG NUMBER -->
+<!--[if mso]><table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:0 0 16px;"><![endif]-->
+<div class="sc-card" style="display:block;width:100%;margin:0 0 12px 0;scroll-snap-align:start;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+  <tr>
+    <td class="card" height="533" valign="top" bgcolor="#1E5A7C" style="height:533px;background-color:#1E5A7C;background-image:radial-gradient(circle at 18% 30%,rgba(130,230,0,0.22) 0%,rgba(130,230,0,0) 42%),linear-gradient(180deg,#22648A 0%,#1E5A7C 50%,#1A4562 100%);border-radius:20px;">
+     <table role="presentation" class="cardin" width="100%" height="533" cellpadding="0" cellspacing="0" border="0" style="height:533px;table-layout:fixed;">
+      <tr>
+       <td valign="top">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+        <tr>
+          <td class="px" style="padding:22px 28px 0;font-family:Montserrat,Arial,sans-serif;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+              <tr>
+                <td colspan="2" style="padding:0 0 20px;font-size:0;line-height:0;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+                    <tr>
+                      <td height="4" bgcolor="#82E600" style="height:4px;background-color:#82E600;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#82E600" style="height:4px;background-color:#82E600;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#3E6A85" style="height:4px;background-color:#3E6A85;background-color:rgba(255,255,255,0.22);border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#3E6A85" style="height:4px;background-color:#3E6A85;background-color:rgba(255,255,255,0.22);border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#3E6A85" style="height:4px;background-color:#3E6A85;background-color:rgba(255,255,255,0.22);border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td valign="middle" style="font-size:12px;line-height:16px;font-weight:700;letter-spacing:2px;color:#FFFFFF;text-transform:uppercase;word-wrap:break-word;overflow-wrap:break-word;padding-right:8px;">In 2026, you invested</td>
+                <td width="78" align="right" valign="middle" style="width:78px;white-space:nowrap;">
+                  <span class="chip" style="display:inline-block;padding:4px 10px;border:1px solid #82E600;border-radius:20px;white-space:nowrap;font-size:11px;line-height:14px;font-weight:800;letter-spacing:1px;color:#82E600;">02 / 05</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" style="padding:14px 28px 0;font-family:Montserrat,Arial,sans-serif;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word;">
+            <!-- MERGE RULE: 48 = whole number, no decimals -->
+            <p class="mega" style="margin:0;font-size:110px;line-height:104px;font-weight:900;letter-spacing:-4px;color:#82E600;word-wrap:break-word;overflow-wrap:anywhere;word-break:break-word;text-shadow:0 0 40px rgba(130,230,0,0.40);">
+              32
+            </p>
+            <p class="unit" style="margin:6px 0 0;font-size:22px;line-height:28px;font-weight:800;color:#FFFFFF;">
+              hours of learning
+            </p>
+            <p style="margin:10px 0 0;font-size:14px;line-height:22px;color:#E4EAEE;">
+              Every hour was a step towards becoming even better at what you do.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" style="padding:20px 28px 0;font-family:Montserrat,Arial,sans-serif;">
+            <!-- glass panel -->
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1A4E6D" style="table-layout:fixed;background-color:#1A4E6D;background-color:rgba(0,0,0,0.18);border:1px solid #2F6A8C;border-color:rgba(255,255,255,0.12);border-radius:14px;">
+              <tr>
+                <td class="panel" style="padding:16px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+                    <tr>
+                      <td style="padding:0 0 10px;font-size:12px;line-height:16px;font-weight:700;letter-spacing:1px;color:#FFFFFF;text-transform:uppercase;word-wrap:break-word;overflow-wrap:break-word;">Learning Champion goal</td>
+                      <td width="56" align="right" valign="top" style="width:56px;padding:0 0 10px;white-space:nowrap;font-size:13px;line-height:16px;font-weight:900;color:#82E600;">32 h</td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" bgcolor="#14354A" style="background-color:#14354A;border-radius:8px;font-size:0;line-height:0;padding:2px;">
+                        <!-- MERGE RULE: 100 = round(Learning_Hours / 32 * 100), min 3, max 100 -->
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:100%;">
+                          <tr><td height="12" bgcolor="#82E600" style="height:12px;background-color:#82E600;background-image:linear-gradient(90deg,#5DBA00 0%,#82E600 60%,#B2FF4A 100%);border-radius:6px;box-shadow:0 0 12px rgba(130,230,0,0.55);font-size:0;line-height:0;">&nbsp;</td></tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+       </td>
+      </tr>
+      <!-- scroll cue -->
+      <tr>
+        <td class="hint" height="46" align="center" valign="bottom" style="height:46px;padding:0 0 12px;">
+          <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0">
+            <tr><td width="30" height="30" align="center" valign="middle" style="width:30px;height:30px;border:2px solid #82E600;border-radius:17px;font-family:Montserrat,Arial,sans-serif;font-size:15px;line-height:15px;font-weight:900;color:#82E600;"><span class="bob">&darr;</span></td></tr>
+          </table>
+        </td>
+      </tr>
+     </table>
+    </td>
+  </tr>
+</table>
+</div>
+<!--[if mso]></td></tr></table><![endif]-->
+
+<!-- ======================================================= STORY 03 — LEARNING PERSONALITY -->
+<!--[if mso]><table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:0 0 16px;"><![endif]-->
+<div class="sc-card" style="display:block;width:100%;margin:0 0 12px 0;scroll-snap-align:start;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+  <tr>
+    <td class="card dm-green" height="533" valign="top" bgcolor="#82E600" style="height:533px;background-color:#82E600;background-image:radial-gradient(circle at 85% 12%,rgba(255,255,255,0.45) 0%,rgba(255,255,255,0) 40%),linear-gradient(155deg,#A6F43A 0%,#82E600 50%,#6BC400 100%);border-radius:20px;">
+     <table role="presentation" class="cardin" width="100%" height="533" cellpadding="0" cellspacing="0" border="0" style="height:533px;table-layout:fixed;">
+      <tr>
+       <td valign="top">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+        <tr>
+          <td class="px" style="padding:22px 28px 0;font-family:Montserrat,Arial,sans-serif;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+              <tr>
+                <td colspan="2" style="padding:0 0 20px;font-size:0;line-height:0;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+                    <tr>
+                      <td height="4" bgcolor="#253442" style="height:4px;background-color:#253442;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#253442" style="height:4px;background-color:#253442;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#253442" style="height:4px;background-color:#253442;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#5E9F1A" style="height:4px;background-color:#5E9F1A;background-color:rgba(37,52,66,0.22);border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#5E9F1A" style="height:4px;background-color:#5E9F1A;background-color:rgba(37,52,66,0.22);border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td class="dm-ink" valign="middle" style="font-size:12px;line-height:16px;font-weight:800;letter-spacing:2px;color:#253442;text-transform:uppercase;word-wrap:break-word;overflow-wrap:break-word;padding-right:8px;">Your 2026 learning personality is…</td>
+                <td width="78" align="right" valign="middle" style="width:78px;white-space:nowrap;">
+                  <span class="chip dm-ink" style="display:inline-block;padding:4px 10px;border:1px solid #253442;border-radius:20px;white-space:nowrap;font-size:11px;line-height:14px;font-weight:800;letter-spacing:1px;color:#253442;">03 / 05</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" style="padding:22px 28px 0;font-family:Montserrat,Arial,sans-serif;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word;">
+            <!-- emoji badge -->
+            <table class="badge" role="presentation" width="72" cellpadding="0" cellspacing="0" border="0" style="width:72px;height:72px;">
+              <tr>
+                <td class="badge" width="72" height="72" align="center" valign="middle" bgcolor="#FFFFFF" style="width:72px;height:72px;background-color:#FFFFFF;border-radius:36px;box-shadow:0 10px 24px rgba(37,52,66,0.22);">
+                  <p class="emoji" style="margin:0;font-size:38px;line-height:72px;text-align:center;">🏆</p>
+                </td>
+              </tr>
+            </table>
+            <h2 class="persona dm-ink" style="margin:16px 0 0;font-size:32px;line-height:36px;font-weight:900;letter-spacing:-1px;color:#253442;text-transform:uppercase;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word;">
+              THE LEARNING CHAMPION
+            </h2>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" style="padding:14px 28px 0;font-family:Montserrat,Arial,sans-serif;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word;">
+            
+            <p class="dm-ink" style="margin:0;font-size:15px;line-height:24px;font-weight:600;color:#253442;">
+              In 2026, you reached the 32-hour goal and made learning a true priority. In 2027, keep this pace and inspire the people around you to grow with you.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" style="padding:20px 28px 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="max-width:100%;">
+              <tr>
+                <td class="dm-lime" bgcolor="#253442" style="background-color:#253442;border-radius:40px;padding:11px 20px;font-family:Montserrat,Arial,sans-serif;font-size:12px;line-height:16px;font-weight:800;letter-spacing:1px;color:#82E600;text-transform:uppercase;word-wrap:break-word;overflow-wrap:break-word;box-shadow:0 8px 20px rgba(37,52,66,0.25);">
+                  ✦ That's your 2026 story
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+       </td>
+      </tr>
+      <!-- scroll cue -->
+      <tr>
+        <td class="hint" height="46" align="center" valign="bottom" style="height:46px;padding:0 0 12px;">
+          <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0">
+            <tr><td class="dm-ink" width="30" height="30" align="center" valign="middle" style="width:30px;height:30px;border:2px solid #253442;border-radius:17px;font-family:Montserrat,Arial,sans-serif;font-size:15px;line-height:15px;font-weight:900;color:#253442;"><span class="bob">&darr;</span></td></tr>
+          </table>
+        </td>
+      </tr>
+     </table>
+    </td>
+  </tr>
+</table>
+</div>
+<!--[if mso]></td></tr></table><![endif]-->
+
+<!-- ======================================================= STORY 04 — TOP 3 FOR 2027 -->
+<!--[if mso]><table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:0 0 16px;"><![endif]-->
+<div class="sc-card" style="display:block;width:100%;margin:0 0 12px 0;scroll-snap-align:start;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+  <tr>
+    <td class="card dm-white" height="533" valign="top" bgcolor="#FFFFFF" style="height:533px;background-color:#FFFFFF;background-image:radial-gradient(circle at 100% 0%,rgba(130,230,0,0.16) 0%,rgba(130,230,0,0) 35%);border-radius:20px;">
+     <table role="presentation" class="cardin" width="100%" height="533" cellpadding="0" cellspacing="0" border="0" style="height:533px;table-layout:fixed;">
+      <tr>
+       <td valign="top">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+        <tr>
+          <td class="px" style="padding:22px 28px 0;font-family:Montserrat,Arial,sans-serif;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+              <tr>
+                <td colspan="2" style="padding:0 0 20px;font-size:0;line-height:0;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+                    <tr>
+                      <td height="4" bgcolor="#1E5A7C" style="height:4px;background-color:#1E5A7C;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#1E5A7C" style="height:4px;background-color:#1E5A7C;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#1E5A7C" style="height:4px;background-color:#1E5A7C;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#1E5A7C" style="height:4px;background-color:#1E5A7C;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#E4EAEE" style="height:4px;background-color:#E4EAEE;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td class="dm-blue" valign="middle" style="font-size:12px;line-height:16px;font-weight:700;letter-spacing:2px;color:#1E5A7C;text-transform:uppercase;word-wrap:break-word;overflow-wrap:break-word;padding-right:8px;">Your top 3 for 2027</td>
+                <td width="78" align="right" valign="middle" style="width:78px;white-space:nowrap;">
+                  <span class="chip dm-blue" style="display:inline-block;padding:4px 10px;border:1px solid #1E5A7C;border-radius:20px;white-space:nowrap;font-size:11px;line-height:14px;font-weight:800;letter-spacing:1px;color:#1E5A7C;">04 / 05</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" style="padding:10px 28px 2px;font-family:Montserrat,Arial,sans-serif;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word;">
+            <h2 class="h2 dm-ink" style="margin:0 0 6px;font-size:28px;line-height:34px;font-weight:900;letter-spacing:-1px;color:#253442;">
+              2027, let's <span class="dm-blue" style="color:#1E5A7C;">level up.</span>
+            </h2>
+            <p class="dm-muted" style="margin:0;font-size:13px;line-height:20px;color:#4E6B7C;">
+              Your next growth story starts with small actions and big intentions. Here's your game plan for the year ahead.
+            </p>
+          </td>
+        </tr>
+        <!-- Track 01 -->
+        <tr>
+          <td class="px" style="padding:10px 28px 0;">
+            <table class="dm-tile" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F3F7F9" style="table-layout:fixed;background-color:#F3F7F9;border-left:4px solid #82E600;border-radius:12px;">
+              <tr>
+                <td class="numcol" width="58" valign="top" style="width:58px;padding:9px 0 9px 12px;">
+                  <table class="numbox" role="presentation" width="40" cellpadding="0" cellspacing="0" border="0">
+                    <tr><td class="num dm-lime" width="40" height="40" align="center" valign="middle" bgcolor="#253442" style="width:40px;height:40px;background-color:#253442;background-image:linear-gradient(135deg,#1E5A7C 0%,#253442 100%);border-radius:20px;font-family:Montserrat,Arial,sans-serif;font-size:14px;font-weight:900;color:#82E600;">01</td></tr>
+                  </table>
+                </td>
+                <td class="txtcol" valign="top" style="padding:9px 14px 9px 0;font-family:Montserrat,Arial,sans-serif;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word;">
+                  <p class="tname dm-ink" style="margin:2px 0 4px;font-size:15px;line-height:20px;font-weight:800;color:#253442;">Protect your learning time</p>
+                  <p class="tdesc dm-muted" style="margin:0;font-size:13px;line-height:19px;color:#4E6B7C;">Make learning a priority and give it a dedicated place in your schedule.</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <!-- Track 02 -->
+        <tr>
+          <td class="px" style="padding:8px 28px 0;">
+            <table class="dm-tile" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F3F7F9" style="table-layout:fixed;background-color:#F3F7F9;border-left:4px solid #82E600;border-radius:12px;">
+              <tr>
+                <td class="numcol" width="58" valign="top" style="width:58px;padding:9px 0 9px 12px;">
+                  <table class="numbox" role="presentation" width="40" cellpadding="0" cellspacing="0" border="0">
+                    <tr><td class="num dm-lime" width="40" height="40" align="center" valign="middle" bgcolor="#253442" style="width:40px;height:40px;background-color:#253442;background-image:linear-gradient(135deg,#1E5A7C 0%,#253442 100%);border-radius:20px;font-family:Montserrat,Arial,sans-serif;font-size:14px;font-weight:900;color:#82E600;">02</td></tr>
+                  </table>
+                </td>
+                <td class="txtcol" valign="top" style="padding:9px 14px 9px 0;font-family:Montserrat,Arial,sans-serif;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word;">
+                  <p class="tname dm-ink" style="margin:2px 0 4px;font-size:15px;line-height:20px;font-weight:800;color:#253442;">Make one hour count</p>
+                  <p class="tdesc dm-muted" style="margin:0;font-size:13px;line-height:19px;color:#4E6B7C;">Book a one-hour learning slot in your calendar every week.</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <!-- Track 03 -->
+        <tr>
+          <td class="px" style="padding:8px 28px 0;">
+            <table class="dm-tile" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F3F7F9" style="table-layout:fixed;background-color:#F3F7F9;border-left:4px solid #82E600;border-radius:12px;">
+              <tr>
+                <td class="numcol" width="58" valign="top" style="width:58px;padding:9px 0 9px 12px;">
+                  <table class="numbox" role="presentation" width="40" cellpadding="0" cellspacing="0" border="0">
+                    <tr><td class="num dm-lime" width="40" height="40" align="center" valign="middle" bgcolor="#253442" style="width:40px;height:40px;background-color:#253442;background-image:linear-gradient(135deg,#1E5A7C 0%,#253442 100%);border-radius:20px;font-family:Montserrat,Arial,sans-serif;font-size:14px;font-weight:900;color:#82E600;">03</td></tr>
+                  </table>
+                </td>
+                <td class="txtcol" valign="top" style="padding:9px 14px 9px 0;font-family:Montserrat,Arial,sans-serif;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word;">
+                  <p class="tname dm-ink" style="margin:2px 0 4px;font-size:15px;line-height:20px;font-weight:800;color:#253442;">Build your growth roadmap</p>
+                  <p class="tdesc dm-muted" style="margin:0;font-size:13px;line-height:19px;color:#4E6B7C;">With your manager, identify two competencies that will help you outperform in 2027, and agree on the actions to develop them.</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+       </td>
+      </tr>
+      <!-- scroll cue -->
+      <tr>
+        <td class="hint" height="46" align="center" valign="bottom" style="height:46px;padding:0 0 12px;">
+          <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0">
+            <tr><td class="dm-blue" width="30" height="30" align="center" valign="middle" style="width:30px;height:30px;border:2px solid #1E5A7C;border-radius:17px;font-family:Montserrat,Arial,sans-serif;font-size:15px;line-height:15px;font-weight:900;color:#1E5A7C;"><span class="bob">&darr;</span></td></tr>
+          </table>
+        </td>
+      </tr>
+     </table>
+    </td>
+  </tr>
+</table>
+</div>
+<!--[if mso]></td></tr></table><![endif]-->
+
+<!-- ======================================================= STORY 05 — CTA (last card: no bottom margin, no scroll cue) -->
+<!--[if mso]><table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:0;"><![endif]-->
+<div class="sc-card" style="display:block;width:100%;margin:0;scroll-snap-align:start;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+  <tr>
+    <td class="card" height="533" valign="top" bgcolor="#253442" style="height:533px;background-color:#253442;background-image:radial-gradient(circle at 10% 100%,rgba(130,230,0,0.30) 0%,rgba(130,230,0,0) 45%),radial-gradient(circle at 100% 0%,rgba(45,133,185,0.45) 0%,rgba(45,133,185,0) 45%),linear-gradient(165deg,#1E5A7C 0%,#253442 60%,#1C2935 100%);border-radius:20px;border:1px solid #3A5568;border-color:rgba(147,173,188,0.30);">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+        <tr>
+          <td class="px" style="padding:22px 28px 0;font-family:Montserrat,Arial,sans-serif;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+              <tr>
+                <td colspan="2" style="padding:0 0 20px;font-size:0;line-height:0;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+                    <tr>
+                      <td height="4" bgcolor="#82E600" style="height:4px;background-color:#82E600;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#82E600" style="height:4px;background-color:#82E600;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#82E600" style="height:4px;background-color:#82E600;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#82E600" style="height:4px;background-color:#82E600;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td width="6" style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td height="4" bgcolor="#82E600" style="height:4px;background-color:#82E600;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td valign="middle" style="font-size:12px;line-height:16px;font-weight:700;letter-spacing:2px;color:#FFFFFF;text-transform:uppercase;word-wrap:break-word;overflow-wrap:break-word;padding-right:8px;">Your next chapter starts here</td>
+                <td width="78" align="right" valign="middle" style="width:78px;white-space:nowrap;">
+                  <span class="chip" style="display:inline-block;padding:4px 10px;border:1px solid #82E600;border-radius:20px;white-space:nowrap;font-size:11px;line-height:14px;font-weight:800;letter-spacing:1px;color:#82E600;">05 / 05</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" style="padding:30px 28px 0;font-family:Montserrat,Arial,sans-serif;word-wrap:break-word;overflow-wrap:break-word;word-break:break-word;">
+            <h2 class="h2" style="margin:0;font-size:40px;line-height:44px;font-weight:900;letter-spacing:-1.5px;color:#FFFFFF;">
+              New year.<br>New skills.<br><span style="color:#82E600;text-shadow:0 0 28px rgba(130,230,0,0.45);">New you.</span>
+            </h2>
+            <table role="presentation" width="48" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px;">
+              <tr><td width="48" height="4" bgcolor="#82E600" style="width:48px;height:4px;background-color:#82E600;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td></tr>
+            </table>
+            <p style="margin:18px 0 0;font-size:15px;line-height:24px;color:#E4EAEE;">
+              Don't stop here. Explore new learning opportunities and make 2027 your best learning year yet.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" style="padding:28px 28px 30px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="max-width:100%;">
+              <tr>
+                <td bgcolor="#82E600" style="background-color:#82E600;background-image:linear-gradient(90deg,#9CF02E 0%,#82E600 100%);border-radius:40px;box-shadow:0 10px 28px rgba(130,230,0,0.40);">
+                  <!--[if mso]>
+                  <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://example.com/mylearning" style="height:52px;v-text-anchor:middle;width:260px;" arcsize="50%" stroke="f" fillcolor="#82E600">
+                  <w:anchorlock/><center style="color:#253442;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;">EXPLORE MYLEARNING &rarr;</center>
+                  </v:roundrect>
+                  <![endif]-->
+                  <!--[if !mso]><!-->
+                  <a class="btn" href="https://example.com/mylearning" target="_blank" style="display:inline-block;padding:18px 34px;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:18px;font-weight:900;letter-spacing:1px;color:#253442;text-decoration:none;text-transform:uppercase;border-radius:40px;">
+                    Explore MyLearning &nbsp;&rarr;
+                  </a>
+                  <!--<![endif]-->
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</div>
+<!--[if mso]></td></tr></table><![endif]-->
+
+</div>
+
+<!-- GMAIL ANTI-TRIM #1: unique per email, invisible. Stops Gmail folding the stories behind "•••". -->
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#1C2935;">
+  Michael Brown 2027-01-15T09:00:00+05:30
+</div>
+    </td>
+  </tr>
+
+  <!-- ================= FOOTER ================= -->
+  <tr>
+    <td align="center" style="padding:40px 20px 8px;font-family:Montserrat,Arial,sans-serif;word-wrap:break-word;overflow-wrap:break-word;">
+      <table role="presentation" width="40" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto 20px;">
+        <tr><td width="40" height="3" bgcolor="#82E600" style="width:40px;height:3px;background-color:#82E600;border-radius:2px;font-size:0;line-height:0;">&nbsp;</td></tr>
+      </table>
+      <p style="margin:0 0 10px;font-size:20px;line-height:26px;font-weight:900;letter-spacing:1px;color:#82E600;text-transform:uppercase;">
+        Keep learning. Keep growing.
+      </p>
+      <p style="margin:0;font-size:13px;line-height:21px;color:#E4EAEE;">
+        Here's to more curiosity, more learning and more possibilities.
+      </p>
+      <p style="margin:16px 0 0;font-size:12px;line-height:18px;font-weight:700;color:#FFFFFF;">
+        Learning &amp; Development &nbsp;<span style="color:#4E6B7C;">|</span>&nbsp; January 2027
+      </p>
+      <p style="margin:20px 0 0;padding-top:18px;border-top:1px solid #2E4456;font-size:11px;line-height:16px;font-weight:700;letter-spacing:2px;color:#93ADBC;text-transform:uppercase;">
+        Valeo &nbsp;·&nbsp; Driving change together
+      </p>
+    </td>
+  </tr>
+
+</table>
+
+</td>
+</tr>
+</table>
+
+<!-- GMAIL ANTI-TRIM #2: unique per email, invisible. Keeps the footer from being folded too. -->
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#1C2935;">
+  Michael Brown 2027-01-15T09:00:00+05:30
+</div>
+
+</body>
+</html>
+
+
